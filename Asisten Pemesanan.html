@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dapur Bu Rina - Katalog, Estimasi Harga & Ralat Pesanan</title>
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- ===================================================================== -->
+    <!-- BAGIAN 1: STYLE.CSS (Salin seluruh isi di dalam <style> ke style.css) -->
+    <!-- ===================================================================== -->
+    <style>
+        /* Reset & Variabel Warna */
+        :root {
+            --brand-50: #fffbeb;
+            --brand-100: #fef3c7;
+            --brand-200: #fde68a;
+            --brand-500: #f59e0b;
+            --brand-600: #d97706;
+            --brand-700: #b45309;
+            --brand-800: #92400e;
+            --brand-900: #78350f;
+            --stone-50: #fafaf9;
+            --stone-100: #f5f5f4;
+            --stone-200: #e7e5e4;
+            --stone-300: #d6d3d1;
+            --stone-500: #78716c;
+            --stone-600: #57534e;
+            --stone-700: #44403c;
+            --stone-800: #292524;
+            --stone-900: #1c1917;
+            --emerald-50: #ecfdf5;
+            --emerald-100: #d1fae5;
+            --emerald-600: #059669;
+            --emerald-700: #047857;
+            --emerald-800: #065f46;
+            --red-50: #fef2f2;
+            --red-200: #fecaca;
+            --red-500: #ef4444;
+            --red-600: #dc2626;
+            --red-700: #b91c1c;
+            --red-800: #991b1b;
+            --red-950: #450a0a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--stone-50);
+            color: var(--stone-800);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .container {
+            max-width: 768px;
+            width: 100%;
+            margin: 0 auto;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        /* Header Toko */
+        .site-header {
+            background: linear-gradient(to right, var(--brand-800), var(--brand-700));
+            color: #ffffff;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem 0;
+        }
+
+        .header-inner {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .header-inner {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+
+        .badge-bakery {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: rgba(120, 53, 15, 0.5);
+            color: var(--brand-100);
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            margin-bottom: 0.5rem;
+        }
+
+        .site-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+        }
+
+        .site-subtitle {
+            color: var(--brand-100);
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+
+        .header-hours {
+            background-color: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 0.75rem;
+            padding: 0.75rem;
+            font-size: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .hour-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Navigasi Tab */
+        .tab-nav {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--stone-200);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .tab-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+            padding: 0.5rem 0;
+        }
+
+        .tab-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            padding: 0.625rem 0.5rem;
+            border: none;
+            border-radius: 0.75rem;
+            font-family: inherit;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--stone-600);
+            background-color: transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        @media (min-width: 640px) {
+            .tab-btn {
+                flex-direction: row;
+                font-size: 0.875rem;
+            }
+        }
+
+        .tab-btn:hover {
+            background-color: var(--stone-100);
+        }
+
+        .tab-btn.active {
+            background-color: var(--brand-600);
+            color: #ffffff;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Main Area */
+        .main-content {
+            flex-grow: 1;
+            padding-top: 1.5rem;
+            padding-bottom: 2rem;
+        }
+
+        .tab-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        /* Card & Box Umum */
+        .card {
+            background-color: #ffffff;
+            border: 1px solid var(--stone-200);
+            border-radius: 1rem;
+            padding: 1.25rem;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+        }
+
+        .info-banner {
+            background-color: var(--brand-50);
+            border: 1px solid var(--brand-200);
+            border-radius: 1rem;
+            padding: 1.25rem;
+        }
+
+        .info-banner-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--brand-900);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+        }
+
+        @media (min-width: 640px) {
+            .grid-2 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .info-item {
+            background-color: rgba(255, 255, 255, 0.85);
+            border: 1px solid var(--brand-100);
+            border-radius: 0.75rem;
+            padding: 0.75rem;
+        }
+
+        .info-item-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--brand-800);
+            display: block;
+        }
+
+        .info-item-desc {
+            font-size: 0.75rem;
+            color: var(--stone-600);
+            margin-top: 0.25rem;
+        }
+
+        /* Katalog Produk */
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--stone-900);
+        }
+
+        .section-hint {
+            font-size: 0.75rem;
+            color: var(--stone-500);
+        }
+
+        .product-card {
+            background-color: #ffffff;
+            border: 1px solid var(--stone-200);
+            border-radius: 1rem;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: box-shadow 0.2s ease;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .product-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge {
+            font-size: 0.6875rem;
+            font-weight: 700;
+            padding: 0.15rem 0.625rem;
+            border-radius: 9999px;
+        }
+
+        .badge-purple { background-color: #f3e8ff; color: #6b21a8; }
+        .badge-green { background-color: var(--emerald-100); color: var(--emerald-800); }
+        .badge-blue { background-color: #dbeafe; color: #1e40af; }
+
+        .product-category {
+            font-size: 0.75rem;
+            color: var(--stone-500);
+        }
+
+        .product-name {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--stone-900);
+        }
+
+        .product-desc {
+            font-size: 0.75rem;
+            color: var(--stone-500);
+            margin-top: 0.25rem;
+        }
+
+        .product-footer {
+            margin-top: 1rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--stone-100);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .price-label {
+            font-size: 0.6875rem;
+            color: var(--stone-500);
+            display: block;
+        }
+
+        .price-value {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--brand-700);
+        }
+
+        .btn-soft {
+            background-color: var(--brand-50);
+            color: var(--brand-800);
+            border: 1px solid var(--brand-200);
+            font-family: inherit;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-soft:hover {
+            background-color: var(--brand-100);
+        }
+
+        /* Rekening Bank */
+        .bank-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: var(--stone-50);
+            border: 1px solid var(--stone-200);
+            border-radius: 0.75rem;
+            padding: 0.75rem;
+        }
+
+        .bank-name {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #1e40af;
+            display: block;
+        }
+
+        .bank-number {
+            font-family: monospace;
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: var(--stone-900);
+        }
+
+        .bank-owner {
+            font-size: 0.6875rem;
+            color: var(--stone-500);
+            display: block;
+        }
+
+        .btn-copy {
+            background-color: #ffffff;
+            border: 1px solid var(--stone-300);
+            color: var(--stone-700);
+            font-family: inherit;
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 0.375rem 0.75rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+        }
+
+        .btn-copy:hover {
+            background-color: var(--stone-100);
+        }
+
+        /* Form & Input */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--stone-700);
+            margin-bottom: 0.375rem;
+        }
+
+        .required {
+            color: var(--red-500);
+        }
+
+        .form-control {
+            width: 100%;
+            border: 1px solid var(--stone-300);
+            border-radius: 0.75rem;
+            padding: 0.625rem 0.875rem;
+            font-family: inherit;
+            font-size: 0.875rem;
+            color: var(--stone-900);
+            background-color: #ffffff;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--brand-500);
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+        }
+
+        /* Qty Control */
+        .qty-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .btn-qty {
+            width: 2.5rem;
+            height: 2.5rem;
+            border: 1px solid var(--stone-300);
+            background-color: var(--stone-100);
+            border-radius: 0.75rem;
+            font-size: 1.125rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-qty:hover {
+            background-color: var(--stone-200);
+        }
+
+        .qty-input {
+            width: 4.5rem;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        /* Radio Option Cards */
+        .radio-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .radio-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border: 1px solid var(--stone-200);
+            border-radius: 0.75rem;
+            cursor: pointer;
+        }
+
+        .radio-card:hover {
+            background-color: var(--stone-50);
+        }
+
+        /* Hasil Kalkulasi */
+        .summary-box {
+            background-color: var(--brand-50);
+            border: 1px solid var(--brand-200);
+            border-radius: 1rem;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.625rem;
+            margin-bottom: 1rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: var(--stone-600);
+        }
+
+        .summary-total {
+            border-top: 1px solid var(--brand-200);
+            padding-top: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            font-size: 0.875rem;
+        }
+
+        .summary-total-val {
+            font-size: 1.125rem;
+            color: var(--brand-700);
+        }
+
+        .dp-box {
+            background-color: #ffffff;
+            border: 1px solid var(--brand-200);
+            border-radius: 0.75rem;
+            padding: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Tab 3 Mode Selector */
+        .alert-red {
+            background-color: var(--red-50);
+            border: 1px solid var(--red-200);
+            border-radius: 1rem;
+            padding: 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            font-size: 0.75rem;
+            color: var(--red-950);
+        }
+
+        .mode-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.625rem;
+        }
+
+        .mode-card {
+            border: 2px solid var(--stone-200);
+            background-color: #ffffff;
+            border-radius: 0.75rem;
+            padding: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .mode-card.active-baru {
+            border-color: var(--brand-600);
+            background-color: var(--brand-50);
+        }
+
+        .mode-card.active-ralat {
+            border-color: var(--red-600);
+            background-color: var(--red-50);
+        }
+
+        .warning-box {
+            background-color: var(--brand-50);
+            border: 1px solid var(--brand-500);
+            border-radius: 0.75rem;
+            padding: 0.75rem;
+            font-size: 0.75rem;
+            color: var(--brand-900);
+            margin-bottom: 1rem;
+        }
+
+        .preview-box {
+            background-color: var(--stone-100);
+            border: 1px solid var(--stone-200);
+            border-radius: 0.75rem;
+            padding: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        .preview-label {
+            font-size: 0.6875rem;
+            font-weight: 700;
+            color: var(--stone-500);
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 0.375rem;
+        }
+
+        .preview-text {
+            background-color: #ffffff;
+            border: 1px solid var(--stone-200);
+            border-radius: 0.5rem;
+            padding: 0.75rem;
+            font-family: inherit;
+            font-size: 0.75rem;
+            white-space: pre-wrap;
+            color: var(--stone-800);
+        }
+
+        /* Tombol Utama */
+        .btn-primary {
+            width: 100%;
+            background-color: var(--brand-600);
+            color: #ffffff;
+            border: none;
+            border-radius: 0.75rem;
+            padding: 0.875rem 1rem;
+            font-family: inherit;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: background-color 0.2s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--brand-700);
+        }
+
+        .btn-wa {
+            width: 100%;
+            background-color: var(--emerald-600);
+            color: #ffffff;
+            border: none;
+            border-radius: 0.75rem;
+            padding: 0.875rem 1rem;
+            font-family: inherit;
+            font-size: 0.875rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.2s;
+        }
+
+        .btn-wa:hover {
+            background-color: var(--emerald-700);
+        }
+
+        .btn-wa.btn-ralat-mode {
+            background-color: var(--red-600);
+        }
+
+        .btn-wa.btn-ralat-mode:hover {
+            background-color: var(--red-700);
+        }
+
+        /* Toast & Footer */
+        .toast {
+            position: fixed;
+            bottom: 1.25rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 50;
+            background-color: var(--stone-900);
+            color: #ffffff;
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 0.75rem 1rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .site-footer {
+            background-color: #ffffff;
+            border-top: 1px solid var(--stone-200);
+            padding: 1rem;
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--stone-500);
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===================================================================== -->
+    <!-- BAGIAN 2: HTML STRUKTUR (Untuk file index.html)                       -->
+    <!-- ===================================================================== -->
+
+    <!-- Header / Banner Toko -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <div>
+                <div class="badge-bakery">
+                    <i class="fa-solid fa-cake-candles"></i> Homemade Bakery &amp; Hampers
+                </div>
+                <h1 class="site-title">Dapur Bu Rina</h1>
+                <p class="site-subtitle">Kue Ulang Tahun Custom, Bolu Fresh &amp; Hampers Spesial</p>
+            </div>
+            <div class="header-hours">
+                <div class="hour-item">
+                    <i class="fa-regular fa-clock"></i>
+                    <span>Admin Aktif: <strong>08.00 – 18.00 WIB</strong></span>
+                </div>
+                <div class="hour-item">
+                    <i class="fa-solid fa-fire-burner"></i>
+                    <span>Mulai Produksi: <strong>04.00 WIB</strong></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigasi 3 Tab -->
+    <nav class="tab-nav">
+        <div class="container">
+            <div class="tab-grid" role="tablist">
+                <button onclick="switchTab('tab-katalog')" id="btn-tab-katalog" class="tab-btn active">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>1. Info &amp; Katalog</span>
+                </button>
+                <button onclick="switchTab('tab-estimasi')" id="btn-tab-estimasi" class="tab-btn">
+                    <i class="fa-solid fa-calculator"></i>
+                    <span>2. Cek Ongkir &amp; Harga</span>
+                </button>
+                <button onclick="switchTab('tab-form')" id="btn-tab-form" class="tab-btn">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>3. Pesan / Ralat</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Konten Utama -->
+    <main class="container main-content">
+
+        <!-- TAB 1: INFORMASI LANGSUNG & KATALOG PRODUK -->
+        <section id="tab-katalog" class="tab-section">
+            <div class="info-banner">
+                <h2 class="info-banner-title">
+                    <i class="fa-solid fa-circle-info"></i> Info Penting Sebelum Memesan
+                </h2>
+                <div class="grid-2">
+                    <div class="info-item">
+                        <span class="info-item-title">⏳ Waktu Pemesanan</span>
+                        <p class="info-item-desc">Kue Ulang Tahun Custom wajib pesan maksimal <strong>H-3</strong>. Bolu &amp; Kue Kering <strong>Ready Stok</strong> tiap hari.</p>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-item-title">💳 Pembayaran &amp; DP</span>
+                        <p class="info-item-desc">Pesanan dikunci setelah <strong>DP 50%</strong> (Transfer BCA / BRI). Tidak menerima COD.</p>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-item-title">🛵 Pengiriman</span>
+                        <p class="info-item-desc">Ambil sendiri di toko, Kurir Toko <strong>Rp15.000</strong> (&lt; 5 km), atau Kurir Instan (GoSend/Grab).</p>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-item-title">✏️ Batas Ralat Pesanan</span>
+                        <p class="info-item-desc">Perubahan tulisan/rasa/lilin wajib lewat <strong>Tab 3</strong> maksimal <strong>H-1 pukul 18.00 WIB</strong>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="section-header">
+                    <h2 class="section-title">Daftar Menu &amp; Harga</h2>
+                    <span class="section-hint">Klik produk untuk hitung harga</span>
+                </div>
+
+                <div class="grid-2">
+                    <!-- Produk 1 -->
+                    <div class="product-card">
+                        <div>
+                            <div class="product-top">
+                                <span class="badge badge-purple">Wajib H-3</span>
+                                <span class="product-category">Custom Cake</span>
+                            </div>
+                            <h3 class="product-name">Kue Ulang Tahun Custom</h3>
+                            <p class="product-desc">Bebas pilih tema (Unicorn, Persib, dll), rasa Coklat/Vanilla, gratis tulisan &amp; lilin standar.</p>
+                        </div>
+                        <div class="product-footer">
+                            <div>
+                                <span class="price-label">Mulai dari</span>
+                                <span class="price-value">Rp250.000</span>
+                            </div>
+                            <button onclick="selectProductForEstimate('custom_20')" class="btn-soft">Hitung Total →</button>
+                        </div>
+                    </div>
+
+                    <!-- Produk 2 -->
+                    <div class="product-card">
+                        <div>
+                            <div class="product-top">
+                                <span class="badge badge-green">Ready Tiap Hari</span>
+                                <span class="product-category">Bolu Fresh</span>
+                            </div>
+                            <h3 class="product-name">Bolu Pandan / Bolu Keju</h3>
+                            <p class="product-desc">Dipanggang setiap pagi pukul 04.00. Tekstur lembut, cocok untuk hantaran atau teman teh.</p>
+                        </div>
+                        <div class="product-footer">
+                            <div>
+                                <span class="price-label">Harga</span>
+                                <span class="price-value">Rp85rb – Rp120rb</span>
+                            </div>
+                            <button onclick="selectProductForEstimate('bolu_pandan')" class="btn-soft">Hitung Total →</button>
+                        </div>
+                    </div>
+
+                    <!-- Produk 3 -->
+                    <div class="product-card">
+                        <div>
+                            <div class="product-top">
+                                <span class="badge badge-green">Ready Tiap Hari</span>
+                                <span class="product-category">Kue Kering</span>
+                            </div>
+                            <h3 class="product-name">Kue Kering Toples</h3>
+                            <p class="product-desc">Pilihan Nastar Wisman lumer atau Kastengel keju edam melimpah. Kemasan toples 500gr.</p>
+                        </div>
+                        <div class="product-footer">
+                            <div>
+                                <span class="price-label">Per Toples</span>
+                                <span class="price-value">Rp75.000</span>
+                            </div>
+                            <button onclick="selectProductForEstimate('kuker')" class="btn-soft">Hitung Total →</button>
+                        </div>
+                    </div>
+
+                    <!-- Produk 4 -->
+                    <div class="product-card">
+                        <div>
+                            <div class="product-top">
+                                <span class="badge badge-blue">Bisa Partai Besar</span>
+                                <span class="product-category">Hampers</span>
+                            </div>
+                            <h3 class="product-name">Paket Parsel / Hampers</h3>
+                            <p class="product-desc">Kemasan box eksklusif + kartu ucapan untuk Natal, Tahun Baru, atau bingkisan kantor.</p>
+                        </div>
+                        <div class="product-footer">
+                            <div>
+                                <span class="price-label">Mulai dari</span>
+                                <span class="price-value">Rp150rb – Rp450rb</span>
+                            </div>
+                            <button onclick="selectProductForEstimate('hampers_hemat')" class="btn-soft">Hitung Total →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: CEK ONGKIR & ESTIMASI HARGA OTOMATIS -->
+        <section id="tab-estimasi" class="tab-section hidden">
+            <div class="card">
+                <div style="margin-bottom: 1rem;">
+                    <h2 class="section-title">Simulasi Harga &amp; Ongkir Otomatis</h2>
+                    <p class="section-hint">Hitung perkiraan total belanja dan nominal DP 50% secara instan.</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="calc-product" class="form-label">1. Pilih Produk</label>
+                    <select id="calc-product" onchange="calculateEstimate()" class="form-control">
+                        <option value="custom_20" data-price="250000" data-name="Kue Ultah Custom (20cm)">Kue Ultah Custom 20cm — Rp250.000 (Min. H-3)</option>
+                        <option value="custom_22" data-price="320000" data-name="Kue Ultah Custom (22cm)">Kue Ultah Custom 22cm — Rp320.000 (Min. H-3)</option>
+                        <option value="bolu_pandan" data-price="95000" data-name="Bolu Pandan">Bolu Pandan — Rp95.000 (Ready Stok)</option>
+                        <option value="bolu_keju" data-price="120000" data-name="Bolu Keju">Bolu Keju — Rp120.000 (Ready Stok)</option>
+                        <option value="kuker" data-price="75000" data-name="Kue Kering Toples (Nastar/Kastengel)">Kue Kering Toples (Nastar/Kastengel) — Rp75.000</option>
+                        <option value="hampers_hemat" data-price="150000" data-name="Paket Hampers Standar">Paket Hampers Standar — Rp150.000</option>
+                        <option value="hampers_premium" data-price="350000" data-name="Paket Hampers Premium">Paket Hampers Premium — Rp350.000</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="calc-qty" class="form-label">2. Jumlah Pesanan</label>
+                    <div class="qty-row">
+                        <button type="button" onclick="adjustQty(-1)" class="btn-qty">-</button>
+                        <input type="number" id="calc-qty" value="1" min="1" max="100" onchange="calculateEstimate()" oninput="calculateEstimate()" class="form-control qty-input">
+                        <button type="button" onclick="adjustQty(1)" class="btn-qty">+</button>
+                        <span class="section-hint">box / toples / kue</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">3. Metode Pengiriman</label>
+                    <div class="radio-stack">
+                        <label class="radio-card">
+                            <input type="radio" name="delivery" value="pickup" checked onchange="calculateEstimate()" style="margin-top: 3px;">
+                            <div>
+                                <strong style="font-size: 0.8rem; display: block;">Ambil Sendiri di Toko (Rp0)</strong>
+                                <span class="section-hint">Langsung ambil sesuai jam yang disepakati.</span>
+                            </div>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="delivery" value="store_courier" onchange="calculateEstimate()" style="margin-top: 3px;">
+                            <div>
+                                <strong style="font-size: 0.8rem; display: block;">Kurir Toko — Jarak &lt; 5 km (Rp15.000)</strong>
+                                <span class="section-hint">Diantar langsung oleh tim Dapur Bu Rina.</span>
+                            </div>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="delivery" value="instant_courier" onchange="calculateEstimate()" style="margin-top: 3px;">
+                            <div>
+                                <strong style="font-size: 0.8rem; display: block;">Kurir Instan / GoSend / Grab (Luar Area)</strong>
+                                <span class="section-hint">Ongkir aplikasi dibayar langsung oleh pembeli saat kurir tiba.</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="summary-box">
+                    <div class="summary-row">
+                        <span>Subtotal Produk:</span>
+                        <strong id="res-subtotal" style="color: var(--stone-900);">Rp250.000</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>Ongkos Kirim:</span>
+                        <strong id="res-shipping" style="color: var(--stone-900);">Rp0 (Ambil Sendiri)</strong>
+                    </div>
+                    <div class="summary-total">
+                        <span>Estimasi Total:</span>
+                        <span id="res-total" class="summary-total-val">Rp250.000</span>
+                    </div>
+                    <div class="dp-box">
+                        <div>
+                            <strong style="font-size: 0.75rem; color: var(--emerald-700); display: block;">Minimal DP 50% (Untuk Kunci Jadwal)</strong>
+                            <span style="font-size: 0.6875rem; color: var(--stone-500);">Sisa dilunasi sebelum kue dikirim</span>
+                        </div>
+                        <strong id="res-dp" style="font-size: 1rem; color: var(--emerald-700);">Rp125.000</strong>
+                    </div>
+                </div>
+
+                <button type="button" onclick="transferEstimateToForm()" class="btn-primary">
+                    <span>Lanjut Isi Form Pesanan (Tab 3)</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- TAB 3: FORM PESANAN ATAU RALAT -> LANGSUNG KE WA BU RINA -->
+        <section id="tab-form" class="tab-section hidden">
+            <div class="alert-red">
+                <i class="fa-solid fa-bell" style="color: var(--red-600); font-size: 1.125rem; margin-top: 2px;"></i>
+                <div>
+                    <strong style="font-size: 0.875rem; color: var(--red-800); display: block; margin-bottom: 2px;">Anti-Tenggelam: Format Otomatis Terstruktur</strong>
+                    <p>Formulir ini otomatis memberi label <strong>[RALAT PESANAN]</strong> atau <strong>[PESANAN BARU]</strong> dengan huruf mencolok agar langsung terbaca Bu Rina &amp; Dina sebelum dapur mulai produksi pukul 04.00 pagi.</p>
+                </div>
+            </div>
+
+            <form id="wa-order-form" onsubmit="sendToWhatsApp(event)" class="card">
+                <div class="form-group">
+                    <label class="form-label">Jenis Pengajuan <span class="required">*</span></label>
+                    <div class="mode-grid">
+                        <label id="label-type-baru" class="mode-card active-baru">
+                            <input type="radio" name="formType" value="PESANAN BARU" checked onchange="toggleFormMode()">
+                            <div>
+                                <strong style="font-size: 0.75rem; display: block;">📝 Pesanan Baru</strong>
+                                <span style="font-size: 0.65rem; color: var(--stone-500);">Order &amp; konfirmasi DP</span>
+                            </div>
+                        </label>
+                        <label id="label-type-ralat" class="mode-card">
+                            <input type="radio" name="formType" value="RALAT PESANAN" onchange="toggleFormMode()">
+                            <div>
+                                <strong style="font-size: 0.75rem; color: var(--red-700); display: block;">🚨 Ralat Pesanan</strong>
+                                <span style="font-size: 0.65rem; color: var(--stone-500);">Sudah DP, ubah detail</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div id="ralat-warning-box" class="warning-box hidden">
+                    <strong>Penting untuk Ralat:</strong> Tuliskan data lama dan data baru dengan jelas (contoh: <em>"Ubah tulisan kue dari Kiara menjadi Kirana + tambah lilin angka 5"</em>). Ralat diterima maksimal <strong>H-1 pukul 18.00 WIB</strong>.
+                </div>
+
+                <div class="form-group">
+                    <label for="input-name" class="form-label">Nama Pemesan (Sesuai Rekening / Chat) <span class="required">*</span></label>
+                    <input type="text" id="input-name" required placeholder="Contoh: Maya / Budi Santoso" class="form-control">
+                </div>
+
+                <div class="form-group">
+                    <label for="input-date" class="form-label">Tanggal Ambil / Kirim Kue <span class="required">*</span></label>
+                    <input type="date" id="input-date" required onchange="checkDateWarning()" class="form-control">
+                    <p id="date-warning-msg" class="hidden" style="font-size: 0.7rem; color: var(--brand-700); font-weight: 600; margin-top: 4px;">
+                        <i class="fa-solid fa-triangle-exclamation"></i> Tanggal terlalu dekat (kurang dari H-3). Untuk kue custom wajib konfirmasi ketersediaan slot dulu ya!
+                    </p>
+                </div>
+
+                <div class="form-group">
+                    <label for="input-detail" id="label-detail" class="form-label">Detail Pesanan (Jenis Kue, Ukuran, Rasa, Tulisan, Pengiriman) <span class="required">*</span></label>
+                    <textarea id="input-detail" rows="3" required placeholder="Contoh: Kue ultah tema Unicorn 20cm, rasa coklat, tulisan 'Happy Birthday Kirana ke-5', ambil jam 10.00" class="form-control"></textarea>
+                </div>
+
+                <div class="grid-2 form-group">
+                    <div>
+                        <label for="input-transfer" class="form-label">Nominal Transfer / DP (Rp) <span class="required">*</span></label>
+                        <input type="text" id="input-transfer" required placeholder="Contoh: 150.000 (Sudah DP)" class="form-control">
+                    </div>
+                    <div>
+                        <label for="input-bank" class="form-label">Rekening Tujuan Transfer</label>
+                        <select id="input-bank" class="form-control">
+                            <option value="BCA (a.n. Rina Suryani)">BCA (a.n. Rina Suryani)</option>
+                            <option value="BRI (a.n. Rina Suryani)">BRI (a.n. Rina Suryani)</option>
+                            <option value="Belum Transfer / Tanya Slot Dulu">Belum Transfer (Tanya Slot Dulu)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Rekening Resmi (Dipindahkan ke Tab Pemesanan agar praktis saat transfer) -->
+                <div class="form-group" style="background-color: var(--brand-50); border: 1px solid var(--brand-200); border-radius: 0.75rem; padding: 0.875rem;">
+                    <span class="form-label" style="color: var(--brand-900); margin-bottom: 0.5rem;">
+                        <i class="fa-solid fa-building-columns" style="color: var(--brand-600);"></i> Rekening Resmi Dapur Bu Rina (Klik Salin):
+                    </span>
+                    <div class="grid-2">
+                        <div class="bank-box" style="background-color: #ffffff;">
+                            <div>
+                                <span class="bank-name">Bank BCA</span>
+                                <span class="bank-number">123-456-7890</span>
+                                <span class="bank-owner">a.n. Rina Suryani</span>
+                            </div>
+                            <button type="button" onclick="copyText('1234567890', 'Nomor rekening BCA')" class="btn-copy">
+                                <i class="fa-regular fa-copy"></i> Salin
+                            </button>
+                        </div>
+                        <div class="bank-box" style="background-color: #ffffff;">
+                            <div>
+                                <span class="bank-name" style="color: #0369a1;">Bank BRI</span>
+                                <span class="bank-number">0987-01-002345-50-1</span>
+                                <span class="bank-owner">a.n. Rina Suryani</span>
+                            </div>
+                            <button type="button" onclick="copyText('098701002345501', 'Nomor rekening BRI')" class="btn-copy">
+                                <i class="fa-regular fa-copy"></i> Salin
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="preview-box">
+                    <span class="preview-label">Pratinjau Pesan yang Akan Terkirim ke WA:</span>
+                    <pre id="wa-preview" class="preview-text"></pre>
+                </div>
+
+                <button type="submit" id="btn-submit-wa" class="btn-wa">
+                    <i class="fa-brands fa-whatsapp" style="font-size: 1.25rem;"></i>
+                    <span>Kirim Langsung ke WhatsApp Bu Rina</span>
+                </button>
+                <p style="font-size: 0.7rem; text-align: center; color: var(--stone-500); margin-top: 0.5rem;">
+                    Setelah WhatsApp terbuka, jangan lupa lampirkan <strong>foto bukti transfer</strong> jika belum dikirim.
+                </p>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">
+        <i class="fa-solid fa-circle-check" style="color: #34d399;"></i>
+        <span id="toast-message">Berhasil disalin!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <p>&copy; 2026 Dapur Bu Rina — Sistem Bantu Pemesanan &amp; Anti-Ralat Terlewat</p>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- BAGIAN 3: SCRIPT.JS (Salin seluruh isi di dalam <script> ke script.js) -->
+    <!-- ===================================================================== -->
+    <script>
+        // Nomor WhatsApp Bu Rina (Format internasional tanpa tanda +)
+        const WA_NUMBER = "6281234567890";
+
+        // Berpindah antar Tab
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('btn-' + tabId).classList.add('active');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Format Angka ke Rupiah
+        function formatRupiah(angka) {
+            return 'Rp' + angka.toLocaleString('id-ID');
+        }
+
+        // Menampilkan notifikasi toast
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Salin nomor rekening ke clipboard
+        function copyText(text, label) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(label + ' (' + text + ') berhasil disalin!');
+        }
+
+        // Pilih produk dari Tab 1 lalu langsung pindah ke Tab 2
+        function selectProductForEstimate(productValue) {
+            const selectEl = document.getElementById('calc-product');
+            selectEl.value = productValue;
+            document.getElementById('calc-qty').value = 1;
+            calculateEstimate();
+            switchTab('tab-estimasi');
+        }
+
+        // Tombol + dan - jumlah pesanan
+        function adjustQty(delta) {
+            const qtyInput = document.getElementById('calc-qty');
+            let current = parseInt(qtyInput.value) || 1;
+            current += delta;
+            if (current < 1) current = 1;
+            if (current > 100) current = 100;
+            qtyInput.value = current;
+            calculateEstimate();
+        }
+
+        // Kalkulasi estimasi harga, ongkir, dan DP 50%
+        function calculateEstimate() {
+            const selectEl = document.getElementById('calc-product');
+            const selectedOption = selectEl.options[selectEl.selectedIndex];
+            const unitPrice = parseInt(selectedOption.getAttribute('data-price')) || 0;
+            const qty = Math.max(1, parseInt(document.getElementById('calc-qty').value) || 1);
+
+            const subtotal = unitPrice * qty;
+            const deliveryMethod = document.querySelector('input[name="delivery"]:checked').value;
+            let shippingCost = 0;
+            let shippingLabel = "Rp0 (Ambil Sendiri)";
+
+            if (deliveryMethod === 'store_courier') {
+                shippingCost = 15000;
+                shippingLabel = "Rp15.000 (Kurir Toko < 5 km)";
+            } else if (deliveryMethod === 'instant_courier') {
+                shippingCost = 0;
+                shippingLabel = "Bayar ke Driver (Kurir Instan)";
+            }
+
+            const total = subtotal + shippingCost;
+            const dpAmount = Math.ceil(total * 0.5);
+
+            document.getElementById('res-subtotal').textContent = formatRupiah(subtotal);
+            document.getElementById('res-shipping').textContent = shippingLabel;
+            document.getElementById('res-total').textContent = formatRupiah(total);
+            document.getElementById('res-dp').textContent = formatRupiah(dpAmount);
+        }
+
+        // Pindahkan hasil kalkulasi Tab 2 ke Form Tab 3
+        function transferEstimateToForm() {
+            const selectEl = document.getElementById('calc-product');
+            const productName = selectEl.options[selectEl.selectedIndex].getAttribute('data-name');
+            const qty = document.getElementById('calc-qty').value;
+            const deliveryMethod = document.querySelector('input[name="delivery"]:checked').value;
+            const totalText = document.getElementById('res-total').textContent;
+            const dpText = document.getElementById('res-dp').textContent;
+
+            let deliveryText = "Ambil sendiri di toko";
+            if (deliveryMethod === 'store_courier') deliveryText = "Kurir Toko (< 5 km)";
+            if (deliveryMethod === 'instant_courier') deliveryText = "Kurir Instan (Ongkir bayar di tempat)";
+
+            document.querySelector('input[name="formType"][value="PESANAN BARU"]').checked = true;
+            toggleFormMode();
+
+            document.getElementById('input-detail').value = `${qty}x ${productName} | Pengiriman: ${deliveryText} | Estimasi Total: ${totalText}`;
+            document.getElementById('input-transfer').value = `${dpText} (DP 50%)`;
+
+            updateWhatsAppPreview();
+            switchTab('tab-form');
+            showToast('Rincian pesanan berhasil dipindahkan ke formulir!');
+        }
+
+        // Ubah mode form antara PESANAN BARU dan RALAT PESANAN
+        function toggleFormMode() {
+            const formType = document.querySelector('input[name="formType"]:checked').value;
+            const labelBaru = document.getElementById('label-type-baru');
+            const labelRalat = document.getElementById('label-type-ralat');
+            const warningBox = document.getElementById('ralat-warning-box');
+            const labelDetail = document.getElementById('label-detail');
+            const inputDetail = document.getElementById('input-detail');
+            const submitBtn = document.getElementById('btn-submit-wa');
+
+            if (formType === 'RALAT PESANAN') {
+                labelRalat.classList.add('active-ralat');
+                labelBaru.classList.remove('active-baru');
+                warningBox.classList.remove('hidden');
+                labelDetail.innerHTML = 'Detail Ralat (Sebutkan Data Lama &amp; Data Baru) <span class="required">*</span>';
+                inputDetail.placeholder = "Contoh: Ralat tulisan kue dari 'Kiara' menjadi 'Kirana', serta tambah lilin angka 5.";
+                submitBtn.classList.add('btn-ralat-mode');
+            } else {
+                labelBaru.classList.add('active-baru');
+                labelRalat.classList.remove('active-ralat');
+                warningBox.classList.add('hidden');
+                labelDetail.innerHTML = 'Detail Pesanan (Jenis Kue, Ukuran, Rasa, Tulisan, Pengiriman) <span class="required">*</span>';
+                inputDetail.placeholder = "Contoh: Kue ultah tema Unicorn 20cm, rasa coklat, tulisan 'Happy Birthday Kirana ke-5', ambil jam 10.00";
+                submitBtn.classList.remove('btn-ralat-mode');
+            }
+
+            updateWhatsAppPreview();
+        }
+
+        // Cek peringatan tanggal H-3
+        function checkDateWarning() {
+            const dateVal = document.getElementById('input-date').value;
+            const warningEl = document.getElementById('date-warning-msg');
+            if (!dateVal) {
+                warningEl.classList.add('hidden');
+                return;
+            }
+            const selectedDate = new Date(dateVal);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const diffDays = Math.ceil((selectedDate - today) / (1000 * 60 * 60 * 24));
+
+            if (diffDays < 3) {
+                warningEl.classList.remove('hidden');
+            } else {
+                warningEl.classList.add('hidden');
+            }
+            updateWhatsAppPreview();
+        }
+
+        // Susun format teks pesan WhatsApp
+        function buildWhatsAppMessage() {
+            const formType = document.querySelector('input[name="formType"]:checked').value;
+            const name = document.getElementById('input-name').value.trim() || '[Nama Pemesan]';
+            const rawDate = document.getElementById('input-date').value;
+            const detail = document.getElementById('input-detail').value.trim() || '[Detail Pesanan / Ralat]';
+            const transfer = document.getElementById('input-transfer').value.trim() || '[Nominal Transfer]';
+            const bank = document.getElementById('input-bank').value;
+
+            let formattedDate = '[Tanggal Ambil/Kirim]';
+            if (rawDate) {
+                const d = new Date(rawDate);
+                formattedDate = d.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+            }
+
+            if (formType === 'RALAT PESANAN') {
+                return `🚨🚨 *[RALAT PESANAN SUDAH DP]* 🚨🚨\n` +
+                       `Mohon diperbarui di catatan dapur ya Bu Rina / Dina:\n\n` +
+                       `• *Nama Pemesan:* ${name}\n` +
+                       `• *Tanggal Kue:* ${formattedDate}\n` +
+                       `• *Detail Ralat:* ${detail}\n` +
+                       `• *Info Transfer/DP:* ${transfer} (${bank})\n\n` +
+                       `_Dikirim via Web Form Dapur Bu Rina_`;
+            } else {
+                return `📝 *[PESANAN BARU - DAPUR BU RINA]*\n` +
+                       `Halo Bu Rina / Dina, saya ingin konfirmasi pesanan:\n\n` +
+                       `• *Nama Pemesan:* ${name}\n` +
+                       `• *Tanggal Ambil/Kirim:* ${formattedDate}\n` +
+                       `• *Detail Pesanan:* ${detail}\n` +
+                       `• *Nominal Transfer:* ${transfer}\n` +
+                       `• *Rekening Tujuan:* ${bank}\n\n` +
+                       `_Berikut saya lampirkan foto bukti transfernya 🙏_`;
+            }
+        }
+
+        // Update kotak pratinjau pesan secara real-time
+        function updateWhatsAppPreview() {
+            document.getElementById('wa-preview').textContent = buildWhatsAppMessage();
+        }
+
+        // Kirim langsung ke WhatsApp Bu Rina
+        function sendToWhatsApp(event) {
+            event.preventDefault();
+            const message = buildWhatsAppMessage();
+            const encodedMessage = encodeURIComponent(message);
+            const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodedMessage}`;
+            window.open(waUrl, '_blank');
+        }
+
+        // Listener input real-time
+        ['input-name', 'input-date', 'input-detail', 'input-transfer', 'input-bank'].forEach(id => {
+            document.getElementById(id).addEventListener('input', updateWhatsAppPreview);
+            document.getElementById(id).addEventListener('change', updateWhatsAppPreview);
+        });
+
+        // Inisialisasi awal
+        window.onload = function() {
+            calculateEstimate();
+            updateWhatsAppPreview();
+        };
+    </script>
+</body>
+</html>
