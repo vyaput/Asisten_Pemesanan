@@ -4,18 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dapur Bu Rina - Katalog, Estimasi Harga & Ralat Pesanan</title>
-    <!-- Google Fonts: Inter & Playfair Display -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-    <!-- Font Awesome untuk Ikon -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- ===================================================================== -->
-    <!-- BAGIAN 1: STYLE.CSS (Salin seluruh isi di dalam <style> ke style.css) -->
-    <!-- ===================================================================== -->
     <style>
-        /* Reset & Variabel Warna */
         :root {
             --brand-50: #fffbeb;
             --brand-100: #fef3c7;
@@ -77,7 +70,6 @@
             padding-right: 1rem;
         }
 
-        /* Header Toko */
         .site-header {
             background: linear-gradient(to right, var(--brand-800), var(--brand-700));
             color: #ffffff;
@@ -142,7 +134,6 @@
             gap: 0.5rem;
         }
 
-        /* Navigasi Tab */
         .tab-nav {
             position: sticky;
             top: 0;
@@ -194,7 +185,6 @@
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
         }
 
-        /* Main Area */
         .main-content {
             flex-grow: 1;
             padding-top: 1.5rem;
@@ -207,7 +197,6 @@
             gap: 1.5rem;
         }
 
-        /* Card & Box Umum */
         .card {
             background-color: #ffffff;
             border: 1px solid var(--stone-200);
@@ -265,7 +254,6 @@
             margin-top: 0.25rem;
         }
 
-        /* Katalog Produk */
         .section-header {
             display: flex;
             align-items: center;
@@ -372,7 +360,6 @@
             background-color: var(--brand-100);
         }
 
-        /* Rekening Bank */
         .bank-box {
             display: flex;
             align-items: center;
@@ -419,7 +406,6 @@
             background-color: var(--stone-100);
         }
 
-        /* Form & Input */
         .form-group {
             margin-bottom: 1rem;
         }
@@ -453,7 +439,6 @@
             box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
         }
 
-        /* Qty Control */
         .qty-row {
             display: flex;
             align-items: center;
@@ -481,7 +466,6 @@
             font-weight: 700;
         }
 
-        /* Radio Option Cards */
         .radio-stack {
             display: flex;
             flex-direction: column;
@@ -502,7 +486,6 @@
             background-color: var(--stone-50);
         }
 
-        /* Hasil Kalkulasi */
         .summary-box {
             background-color: var(--brand-50);
             border: 1px solid var(--brand-200);
@@ -546,7 +529,6 @@
             align-items: center;
         }
 
-        /* Tab 3 Mode Selector */
         .alert-red {
             background-color: var(--red-50);
             border: 1px solid var(--red-200);
@@ -625,7 +607,6 @@
             color: var(--stone-800);
         }
 
-        /* Tombol Utama */
         .btn-primary {
             width: 100%;
             background-color: var(--brand-600);
@@ -679,7 +660,6 @@
             background-color: var(--red-700);
         }
 
-        /* Toast & Footer */
         .toast {
             position: fixed;
             bottom: 1.25rem;
@@ -711,11 +691,6 @@
 </head>
 <body>
 
-    <!-- ===================================================================== -->
-    <!-- BAGIAN 2: HTML STRUKTUR (Untuk file index.html)                       -->
-    <!-- ===================================================================== -->
-
-    <!-- Header / Banner Toko -->
     <header class="site-header">
         <div class="container header-inner">
             <div>
@@ -738,7 +713,6 @@
         </div>
     </header>
 
-    <!-- Navigasi 3 Tab -->
     <nav class="tab-nav">
         <div class="container">
             <div class="tab-grid" role="tablist">
@@ -758,10 +732,8 @@
         </div>
     </nav>
 
-    <!-- Konten Utama -->
     <main class="container main-content">
 
-        <!-- TAB 1: INFORMASI LANGSUNG & KATALOG PRODUK -->
         <section id="tab-katalog" class="tab-section">
             <div class="info-banner">
                 <h2 class="info-banner-title">
@@ -794,7 +766,6 @@
                 </div>
 
                 <div class="grid-2">
-                    <!-- Produk 1 -->
                     <div class="product-card">
                         <div>
                             <div class="product-top">
@@ -813,7 +784,6 @@
                         </div>
                     </div>
 
-                    <!-- Produk 2 -->
                     <div class="product-card">
                         <div>
                             <div class="product-top">
@@ -832,7 +802,6 @@
                         </div>
                     </div>
 
-                    <!-- Produk 3 -->
                     <div class="product-card">
                         <div>
                             <div class="product-top">
@@ -851,7 +820,6 @@
                         </div>
                     </div>
 
-                    <!-- Produk 4 -->
                     <div class="product-card">
                         <div>
                             <div class="product-top">
@@ -873,7 +841,6 @@
             </div>
         </section>
 
-        <!-- TAB 2: CEK ONGKIR & ESTIMASI HARGA OTOMATIS -->
         <section id="tab-estimasi" class="tab-section hidden">
             <div class="card">
                 <div style="margin-bottom: 1rem;">
@@ -960,7 +927,6 @@
             </div>
         </section>
 
-        <!-- TAB 3: FORM PESANAN ATAU RALAT -> LANGSUNG KE WA BU RINA -->
         <section id="tab-form" class="tab-section hidden">
             <div class="alert-red">
                 <i class="fa-solid fa-bell" style="color: var(--red-600); font-size: 1.125rem; margin-top: 2px;"></i>
@@ -1028,7 +994,6 @@
                     </div>
                 </div>
 
-                <!-- Rekening Resmi (Dipindahkan ke Tab Pemesanan agar praktis saat transfer) -->
                 <div class="form-group" style="background-color: var(--brand-50); border: 1px solid var(--brand-200); border-radius: 0.75rem; padding: 0.875rem;">
                     <span class="form-label" style="color: var(--brand-900); margin-bottom: 0.5rem;">
                         <i class="fa-solid fa-building-columns" style="color: var(--brand-600);"></i> Rekening Resmi Dapur Bu Rina (Klik Salin):
@@ -1074,25 +1039,18 @@
 
     </main>
 
-    <!-- Toast Notification -->
     <div id="toast" class="toast hidden">
         <i class="fa-solid fa-circle-check" style="color: #34d399;"></i>
         <span id="toast-message">Berhasil disalin!</span>
     </div>
 
-    <!-- Footer -->
     <footer class="site-footer">
         <p>&copy; 2026 Dapur Bu Rina — Sistem Bantu Pemesanan &amp; Anti-Ralat Terlewat</p>
     </footer>
 
-    <!-- ===================================================================== -->
-    <!-- BAGIAN 3: SCRIPT.JS (Salin seluruh isi di dalam <script> ke script.js) -->
-    <!-- ===================================================================== -->
     <script>
-        // Nomor WhatsApp Bu Rina (Format internasional tanpa tanda +)
         const WA_NUMBER = "6281234567890";
 
-        // Berpindah antar Tab
         function switchTab(tabId) {
             document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
             document.getElementById(tabId).classList.remove('hidden');
@@ -1103,12 +1061,10 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // Format Angka ke Rupiah
         function formatRupiah(angka) {
             return 'Rp' + angka.toLocaleString('id-ID');
         }
 
-        // Menampilkan notifikasi toast
         function showToast(msg) {
             const toast = document.getElementById('toast');
             document.getElementById('toast-message').textContent = msg;
@@ -1118,7 +1074,6 @@
             }, 3000);
         }
 
-        // Salin nomor rekening ke clipboard
         function copyText(text, label) {
             const tempInput = document.createElement('input');
             tempInput.value = text;
@@ -1129,7 +1084,6 @@
             showToast(label + ' (' + text + ') berhasil disalin!');
         }
 
-        // Pilih produk dari Tab 1 lalu langsung pindah ke Tab 2
         function selectProductForEstimate(productValue) {
             const selectEl = document.getElementById('calc-product');
             selectEl.value = productValue;
@@ -1138,7 +1092,6 @@
             switchTab('tab-estimasi');
         }
 
-        // Tombol + dan - jumlah pesanan
         function adjustQty(delta) {
             const qtyInput = document.getElementById('calc-qty');
             let current = parseInt(qtyInput.value) || 1;
@@ -1149,7 +1102,6 @@
             calculateEstimate();
         }
 
-        // Kalkulasi estimasi harga, ongkir, dan DP 50%
         function calculateEstimate() {
             const selectEl = document.getElementById('calc-product');
             const selectedOption = selectEl.options[selectEl.selectedIndex];
@@ -1178,7 +1130,6 @@
             document.getElementById('res-dp').textContent = formatRupiah(dpAmount);
         }
 
-        // Pindahkan hasil kalkulasi Tab 2 ke Form Tab 3
         function transferEstimateToForm() {
             const selectEl = document.getElementById('calc-product');
             const productName = selectEl.options[selectEl.selectedIndex].getAttribute('data-name');
@@ -1202,7 +1153,6 @@
             showToast('Rincian pesanan berhasil dipindahkan ke formulir!');
         }
 
-        // Ubah mode form antara PESANAN BARU dan RALAT PESANAN
         function toggleFormMode() {
             const formType = document.querySelector('input[name="formType"]:checked').value;
             const labelBaru = document.getElementById('label-type-baru');
@@ -1231,7 +1181,6 @@
             updateWhatsAppPreview();
         }
 
-        // Cek peringatan tanggal H-3
         function checkDateWarning() {
             const dateVal = document.getElementById('input-date').value;
             const warningEl = document.getElementById('date-warning-msg');
@@ -1252,7 +1201,6 @@
             updateWhatsAppPreview();
         }
 
-        // Susun format teks pesan WhatsApp
         function buildWhatsAppMessage() {
             const formType = document.querySelector('input[name="formType"]:checked').value;
             const name = document.getElementById('input-name').value.trim() || '[Nama Pemesan]';
@@ -1287,12 +1235,10 @@
             }
         }
 
-        // Update kotak pratinjau pesan secara real-time
         function updateWhatsAppPreview() {
             document.getElementById('wa-preview').textContent = buildWhatsAppMessage();
         }
 
-        // Kirim langsung ke WhatsApp Bu Rina
         function sendToWhatsApp(event) {
             event.preventDefault();
             const message = buildWhatsAppMessage();
@@ -1301,13 +1247,11 @@
             window.open(waUrl, '_blank');
         }
 
-        // Listener input real-time
         ['input-name', 'input-date', 'input-detail', 'input-transfer', 'input-bank'].forEach(id => {
             document.getElementById(id).addEventListener('input', updateWhatsAppPreview);
             document.getElementById(id).addEventListener('change', updateWhatsAppPreview);
         });
 
-        // Inisialisasi awal
         window.onload = function() {
             calculateEstimate();
             updateWhatsAppPreview();
